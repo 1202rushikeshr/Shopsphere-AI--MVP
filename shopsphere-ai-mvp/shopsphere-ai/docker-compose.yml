@@ -1,0 +1,23 @@
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    depends_on:
+      - db
+    volumes:
+      - ~/.aws:/root/.aws:ro
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: shopsphere
+      POSTGRES_USER: shopsphere
+      POSTGRES_PASSWORD: shopsphere
+    ports:
+      - "5432:5432"
+    volumes:
+      - shopsphere_pg:/var/lib/postgresql/data
+volumes:
+  shopsphere_pg:
